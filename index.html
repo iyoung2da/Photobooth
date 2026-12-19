@@ -912,12 +912,12 @@ body {
 
         <div class="frame-set" data-set="holiday">
           <div class="swatches holiday-grid" role="group" aria-label="홀리데이 프레임">
-            <button type="button" class="swatch tile holiday-card" data-frame="xmasClassic"><i><canvas data-holiday-thumb="xmasClassic" width="180" height="270" aria-hidden="true"></canvas></i>클래식 크리스마스</button>
-            <button type="button" class="swatch tile holiday-card" data-frame="forestTree"><i><canvas data-holiday-thumb="forestTree" width="180" height="270" aria-hidden="true"></canvas></i>포레스트 트리</button>
-            <button type="button" class="swatch tile holiday-card" data-frame="snowyWhite"><i><canvas data-holiday-thumb="snowyWhite" width="180" height="270" aria-hidden="true"></canvas></i>스노위 화이트</button>
-            <button type="button" class="swatch tile holiday-card" data-frame="tartanHoliday"><i><canvas data-holiday-thumb="tartanHoliday" width="180" height="270" aria-hidden="true"></canvas></i>타탄 체크 홀리데이</button>
-            <button type="button" class="swatch tile holiday-card" data-frame="midnightGold"><i><canvas data-holiday-thumb="midnightGold" width="180" height="270" aria-hidden="true"></canvas></i>미드나잇 골드 파티</button>
-            <button type="button" class="swatch tile holiday-card" data-frame="pinkGold"><i><canvas data-holiday-thumb="pinkGold" width="180" height="270" aria-hidden="true"></canvas></i>코지 핑크 골드</button>
+            <button type="button" class="swatch tile holiday-card" data-frame="xmasClassic" aria-label="클래식 크리스마스 프레임"><i><canvas data-holiday-thumb="xmasClassic" width="180" height="270" aria-hidden="true"></canvas></i>클래식 크리스마스</button>
+            <button type="button" class="swatch tile holiday-card" data-frame="forestTree" aria-label="포레스트 트리 프레임"><i><canvas data-holiday-thumb="forestTree" width="180" height="270" aria-hidden="true"></canvas></i>포레스트 트리</button>
+            <button type="button" class="swatch tile holiday-card" data-frame="snowyWhite" aria-label="스노위 화이트 프레임"><i><canvas data-holiday-thumb="snowyWhite" width="180" height="270" aria-hidden="true"></canvas></i>스노위 화이트</button>
+            <button type="button" class="swatch tile holiday-card" data-frame="tartanHoliday" aria-label="타탄 체크 홀리데이 프레임"><i><canvas data-holiday-thumb="tartanHoliday" width="180" height="270" aria-hidden="true"></canvas></i>타탄 체크 홀리데이</button>
+            <button type="button" class="swatch tile holiday-card" data-frame="midnightGold" aria-label="미드나잇 골드 파티 프레임"><i><canvas data-holiday-thumb="midnightGold" width="180" height="270" aria-hidden="true"></canvas></i>미드나잇 골드 파티</button>
+            <button type="button" class="swatch tile holiday-card" data-frame="pinkGold" aria-label="코지 핑크 골드 프레임"><i><canvas data-holiday-thumb="pinkGold" width="180" height="270" aria-hidden="true"></canvas></i>코지 핑크 골드</button>
           </div>
           <div class="holiday-note">
             <label class="opt-label" for="holidayNoteInput">홀리데이 레터링</label>
@@ -1755,6 +1755,7 @@ body {
           hHolly(ctx, q.x + 66, H - 70, 28, 0.5, '#2a6a44', '#123a26', '#d32738', 0.98);
           hHolly(ctx, q.x + q.w - 66, H - 70, 28, -0.5, '#2a6a44', '#123a26', '#d32738', 0.98);
         } else {
+          hBow(ctx, q.cx, H - 30, 28, '#e85663', '#b91c30', '#6e0c1a', 0.96);
           hHolly(ctx, q.x + 72, H - 52, 24, 0.5, '#2a6a44', '#123a26', '#d32738', 0.98);
           hHolly(ctx, q.x + q.w - 72, H - 52, 24, -0.5, '#2a6a44', '#123a26', '#d32738', 0.98);
         }
