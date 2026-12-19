@@ -557,6 +557,7 @@ body {
 .color-field input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
 .color-field input[type="color"]::-moz-color-swatch { border: none; border-radius: 7px; }
 .img-chip { display: grid; place-items: center; background-size: cover; background-position: center; font-size: 22px; font-weight: 700; color: var(--muted); }
+.img-chip.has span { display: none; }
 .img-actions { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
 .img-actions .btn { min-height: 44px; font-size: 13.5px; border-radius: 12px; padding: 0 10px; }
 .opt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
@@ -1088,9 +1089,9 @@ body {
     var base = rgbToHex(rgb.r, rgb.g, rgb.b);
     var light = mode === 'light' || (mode !== 'dark' && luminance(rgb) < 0.22);
     if (light) {
-      return { ink: '#fff8ec', muted: mixHex(base, '#fff8ec', 0.78), date: '#ffd97a', accent: '#ffd166', matte: mixHex(base, '#ffffff', 0.10) };
+      return { ink: '#fff8ec', muted: mixHex(base, '#fff8ec', 0.80), date: '#ffd97a', accent: '#ffd166', matte: mixHex(base, '#ffffff', 0.10) };
     }
-    return { ink: '#2a211c', muted: mixHex(base, '#2a211c', 0.66), date: '#a83a1c', accent: '#c2410c', matte: mixHex(base, '#2a211c', 0.09) };
+    return { ink: '#2a211c', muted: mixHex(base, '#2a211c', 0.74), date: '#a83a1c', accent: '#c2410c', matte: mixHex(base, '#2a211c', 0.09) };
   }
 
   var bgImage = null;                       // { img, dataUrl, uid, info: { avg, lum } }
