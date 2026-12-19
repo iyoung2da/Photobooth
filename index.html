@@ -17,7 +17,7 @@
 
    고른 것: 2번, 무인 포토부스 안. 바탕은 짙은 자줏빛 밤(#1a1122),
    큰 크림빛 촬영 화면(네온 핑크 테두리) 한가운데에 거울처럼 비친 가족이 보이고,
-   그 아래 콘솔 패널의 커다란 셔터 버튼으로 3·2·1 촬영, 옆 라이트박스에 스트립이 현상된다.
+   그 아래 콘솔 패널의 커다란 셔터 버튼으로 카운트다운 촬영(3·5·8·10초 중 선택), 옆 라이트박스에 스트립이 현상된다.
    ================================================================ */
 
 :root {
@@ -182,7 +182,8 @@ body {
   text-shadow: 0 0 34px rgba(255, 77, 141, 0.95), 0 8px 0 rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }
-.countdown.pop { animation: cdPop 0.68s ease-out; }
+.countdown.pop { animation: cdPop 0.92s ease-out; }
+.countdown.two-digit { font-size: clamp(96px, 21vw, 210px); }
 @keyframes cdPop {
   0% { transform: scale(0.35); opacity: 0; }
   22% { transform: scale(1.08); opacity: 1; }
@@ -238,6 +239,8 @@ body {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .mode-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.mode-row.mode-col { flex-direction: column; align-items: stretch; gap: 7px; }
+.mode-row.mode-col > span { display: block; }
 .seg2 { display: flex; gap: 6px; padding: 4px; border-radius: 14px; background: rgba(8, 4, 14, 0.42); border: 1px solid var(--line); }
 .seg2 button {
   min-height: 44px;
@@ -251,6 +254,8 @@ body {
   touch-action: manipulation;
 }
 .seg2 button.on { background: var(--pink); color: #2c0a1a; }
+.seg2.seg4 button { flex: 1 1 0; padding: 0 6px; }
+.seg2 button:disabled { opacity: 0.5; cursor: default; }
 .btn.big { min-height: 58px; font-size: 19px; border-radius: 16px; }
 
 .upload-box {
@@ -761,7 +766,7 @@ body {
     </svg>
     <div>
       <h1>우리 가족 인생네컷</h1>
-      <p>3·2·1 셔터로 네 컷을 찍고, CP1300으로 바로 인쇄하세요</p>
+      <p id="signSub">5초 카운트다운으로 네 컷을 찍고, CP1300으로 바로 인쇄하세요</p>
     </div>
     <span class="cam-pill" id="camPill"><i></i><span id="camPillText">카메라 준비 중</span></span>
   </header>
@@ -782,7 +787,7 @@ body {
         <button type="button" class="btn cream" id="retryCamBtn">카메라 다시 시도</button>
       </div>
       <div class="flash" id="flash"></div>
-      <div class="countdown" id="countdown" hidden>3</div>
+      <div class="countdown" id="countdown" hidden>5</div>
       <div class="shot-label" id="shotLabel" hidden>1번째 컷</div>
       <div class="cam-chips">
         <button type="button" class="chip on" id="mirrorBtn" aria-pressed="true">거울 모드</button>
@@ -798,9 +803,18 @@ body {
           <button type="button" data-shots="6">6컷 (4장 고르기)</button>
         </div>
       </div>
+      <div class="mode-row mode-col">
+        <span>카운트 시간</span>
+        <div class="seg2 seg4" id="cdSeg" role="group" aria-label="카운트다운 시간 선택">
+          <button type="button" data-sec="3">3초</button>
+          <button type="button" data-sec="5" class="on">5초</button>
+          <button type="button" data-sec="8">8초</button>
+          <button type="button" data-sec="10">10초</button>
+        </div>
+      </div>
       <button type="button" class="btn primary wide big" id="shootBtn">촬영 시작</button>
       <button type="button" class="btn wide" id="stopBtn" hidden>촬영 멈추기</button>
-      <p class="hint" id="camHint">촬영을 누르면 컷마다 3·2·1 카운트다운 뒤 자동으로 찍혀요. 6컷을 고르면 찍은 6장 중에 마음에 드는 4장을 고를 수 있어요.</p>
+      <p class="hint" id="camHint">촬영을 누르면 컷마다 5초 카운트다운 뒤 자동으로 찍혀요. 컷 사이엔 잠깐 여유가 있어요. 6컷을 고르면 찍은 6장 중에 마음에 드는 4장을 고를 수 있어요.</p>
 
       <div class="upload-box" id="uploadBox">
         <strong>카메라 없이 사진으로 만들기</strong>
@@ -1057,7 +1071,8 @@ body {
     frameImage: 'family4cut_frameImage',
     holidayText: 'family4cut_holidayText',
     holidaySeason: 'family4cut_holidaySeason',
-    shots: 'family4cut_shots'
+    shots: 'family4cut_shots',
+    countdownSec: 'family4cut_countdownSec'
   };
 
   function readStored(key, fallback) {
@@ -2842,6 +2857,7 @@ body {
   if (storedFrame === 'customImage' && !storedBg) storedFrame = 'xmasClassic';
   var storedHolidayText = readStored(KEYS.holidayText, '');
   var storedShots = readStored(KEYS.shots, '4');
+  var storedCountdownSec = parseInt(readStored(KEYS.countdownSec, '5'), 10);
 
   var state = {
     layout: LAYOUTS[storedLayout] ? storedLayout : 'duo',
@@ -3862,6 +3878,12 @@ body {
   var flash = document.getElementById('flash');
   var shotSeg = document.getElementById('shotSeg');
   var shotSegBtns = Array.prototype.slice.call(shotSeg.querySelectorAll('button'));
+  var cdSeg = document.getElementById('cdSeg');
+  var cdSegBtns = Array.prototype.slice.call(cdSeg.querySelectorAll('button'));
+  var signSub = document.getElementById('signSub');
+  var camHint = document.getElementById('camHint');
+  var COUNTDOWN_OPTIONS = [3, 5, 8, 10];
+  var COUNTDOWN_DEFAULT = 5;
 
   var editor = document.getElementById('editor');
   var select6 = document.getElementById('select6');
@@ -3874,6 +3896,7 @@ body {
   var facingMode = 'user';
   var mirror = true;
   var shotCount = storedShots === '6' ? 6 : 4;
+  var countdownSec = COUNTDOWN_OPTIONS.indexOf(storedCountdownSec) >= 0 ? storedCountdownSec : COUNTDOWN_DEFAULT;
   var shooting = false;
   var shootPending = false;
   var cameraAvailableOnce = false;
@@ -3908,6 +3931,19 @@ body {
     shotSegBtns.forEach(function (b) {
       b.disabled = shooting;
       b.classList.toggle('on', parseInt(b.getAttribute('data-shots'), 10) === shotCount);
+    });
+    updateCountdownUI();
+  }
+
+  function updateCountdownUI() {
+    if (signSub) signSub.textContent = countdownSec + '초 카운트다운으로 네 컷을 찍고, CP1300으로 바로 인쇄하세요';
+    if (camHint) camHint.textContent = '촬영을 누르면 컷마다 ' + countdownSec + '초 카운트다운 뒤 자동으로 찍혀요. 컷 사이엔 잠깐 여유가 있어요. 6컷을 고르면 찍은 6장 중에 마음에 드는 4장을 고를 수 있어요.';
+    cdSegBtns.forEach(function (b) {
+      var sec = parseInt(b.getAttribute('data-sec'), 10);
+      var on = sec === countdownSec;
+      b.disabled = shooting;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
@@ -4053,13 +4089,14 @@ body {
         cancelShoot = false;
         updateCamButtons();
         var total = shotCount;
+        var cdFrom = countdownSec;
         var shots = [];
         function next(i) {
           if (cancelShoot || i >= total) return Promise.resolve();
           shotLabel.hidden = false;
           shotLabel.textContent = (i + 1) + ' / ' + total + '번째 컷';
           countdown.hidden = false;
-          var n = 3;
+          var n = cdFrom;
           function tick() {
             if (cancelShoot) return Promise.resolve();
             if (n < 1) {
@@ -4069,15 +4106,16 @@ body {
               flash.classList.add('go');
               beep(1250, 0.14);
               shots.push(captureFrame());
-              return sleepMs(480).then(function () { return next(i + 1); });
+              return sleepMs(900).then(function () { return next(i + 1); });
             }
             countdown.textContent = String(n);
+            countdown.classList.toggle('two-digit', String(n).length > 1);
             countdown.classList.remove('pop');
             void countdown.offsetWidth;
             countdown.classList.add('pop');
             beep(n === 1 ? 880 : 520, 0.06);
             n--;
-            return sleepMs(700).then(tick);
+            return sleepMs(1000).then(tick);
           }
           return tick();
         }
@@ -4123,6 +4161,16 @@ body {
       var v = parseInt(b.getAttribute('data-shots'), 10) === 6 ? 6 : 4;
       shotCount = v;
       writeStored(KEYS.shots, String(v));
+      updateCamButtons();
+    });
+  });
+
+  cdSegBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = parseInt(b.getAttribute('data-sec'), 10);
+      if (COUNTDOWN_OPTIONS.indexOf(v) < 0) return;
+      countdownSec = v;
+      writeStored(KEYS.countdownSec, String(v));
       updateCamButtons();
     });
   });
