@@ -465,6 +465,122 @@ body {
   color: var(--tick);
 }
 
+/* ---------- 프레임 배경 확장: 카테고리 · 타일 · 내맘대로 ---------- */
+[hidden] { display: none !important; }
+.frame-cats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.frame-cats button {
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--muted);
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.frame-cats button.on {
+  border-color: var(--pink);
+  background: rgba(255, 77, 141, 0.16);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--pink);
+}
+.frame-set[hidden] { display: none !important; }
+.swatches.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.swatches.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.swatch.tile { line-height: 1.2; word-break: keep-all; text-align: center; padding-left: 1px; padding-right: 1px; }
+.swatch.tile i {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+.swatch.tile i canvas { display: block; width: 100%; height: 100%; border-radius: 8px; }
+.swatch.tile.on i::after {
+  content: '✓';
+  position: absolute;
+  inset: auto -5px -5px auto;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--pink);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.custom-block { display: flex; flex-direction: column; gap: 10px; }
+.custom-row { display: flex; align-items: stretch; gap: 10px; }
+.custom-row .swatch {
+  flex: none;
+  width: 90px;
+  min-height: 84px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+}
+.custom-row .swatch.on { border-color: var(--pink); background: rgba(255, 77, 141, 0.12); }
+.custom-row .swatch i { margin-top: 4px; }
+.color-field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 10px 0 13px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: rgba(8, 4, 14, 0.32);
+  font: 600 13px var(--font-ui);
+  color: var(--text);
+  cursor: pointer;
+}
+.color-field input[type="color"] {
+  flex: none;
+  width: 54px;
+  height: 42px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  cursor: pointer;
+}
+.color-field input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.color-field input[type="color"]::-webkit-color-swatch { border: none; border-radius: 7px; }
+.color-field input[type="color"]::-moz-color-swatch { border: none; border-radius: 7px; }
+.img-chip { display: grid; place-items: center; background-size: cover; background-position: center; font-size: 22px; font-weight: 700; color: var(--muted); }
+.img-actions { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.img-actions .btn { min-height: 44px; font-size: 13.5px; border-radius: 12px; padding: 0 10px; }
+.opt-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.opt-label { font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.opt-seg { display: flex; gap: 5px; flex: 1; justify-content: flex-end; min-width: 0; }
+.opt-seg button {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--muted);
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.opt-seg button.on {
+  border-color: var(--pink);
+  background: rgba(255, 77, 141, 0.16);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--pink);
+}
+.opt-seg button:disabled { opacity: 0.4; cursor: default; }
+
 .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .filter {
   display: flex;
@@ -761,13 +877,77 @@ body {
       </div>
 
       <div class="panel">
-        <h2>3. 프레임</h2>
-        <div class="swatches" id="frameRow" role="group" aria-label="프레임 색 선택">
-          <button type="button" class="swatch" data-frame="classic" style="--sw:#17171a; --tick:#ffd166;"><i></i>클래식 블랙</button>
-          <button type="button" class="swatch" data-frame="cream" style="--sw:#f6eddc; --tick:#3b2c20;"><i></i>크림 화이트</button>
-          <button type="button" class="swatch" data-frame="cherry" style="--sw:#c0183c; --tick:#fff6e8;"><i></i>레트로 체리</button>
-          <button type="button" class="swatch" data-frame="khaki" style="--sw:#4b5136; --tick:#f4eedb;"><i></i>캠핑 카키</button>
-          <button type="button" class="swatch" data-frame="sky" style="--sw:#b9dcf2; --tick:#183350;"><i></i>스카이 블루</button>
+        <h2>3. 프레임 배경</h2>
+        <div class="frame-cats" id="frameCats" role="group" aria-label="프레임 종류">
+          <button type="button" data-cat="basic" class="on" aria-pressed="true">기본</button>
+          <button type="button" data-cat="gradient" aria-pressed="false">그라데이션</button>
+          <button type="button" data-cat="pattern" aria-pressed="false">패턴</button>
+          <button type="button" data-cat="custom" aria-pressed="false">내맘대로</button>
+        </div>
+
+        <div class="frame-set" data-set="basic">
+          <div class="swatches" role="group" aria-label="단색 프레임">
+            <button type="button" class="swatch" data-frame="classic" style="--sw:#17171a; --tick:#ffd166;"><i></i>클래식 블랙</button>
+            <button type="button" class="swatch" data-frame="cream" style="--sw:#f6eddc; --tick:#3b2c20;"><i></i>크림 화이트</button>
+            <button type="button" class="swatch" data-frame="cherry" style="--sw:#c0183c; --tick:#fff6e8;"><i></i>레트로 체리</button>
+            <button type="button" class="swatch" data-frame="khaki" style="--sw:#4b5136; --tick:#f4eedb;"><i></i>캠핑 카키</button>
+            <button type="button" class="swatch" data-frame="sky" style="--sw:#b9dcf2; --tick:#183350;"><i></i>스카이 블루</button>
+          </div>
+        </div>
+
+        <div class="frame-set" data-set="gradient" hidden>
+          <div class="swatches four" role="group" aria-label="그라데이션 프레임">
+            <button type="button" class="swatch tile" data-frame="sunsetPeach" style="--sw:linear-gradient(180deg,#ffe4cb,#ff8276);"><i></i>노을 피치</button>
+            <button type="button" class="swatch tile" data-frame="auroraLilac" style="--sw:linear-gradient(180deg,#d3c2ff,#9de8d6);"><i></i>오로라 라일락</button>
+            <button type="button" class="swatch tile" data-frame="seaMist" style="--sw:linear-gradient(180deg,#b7e4ff,#14498a);"><i></i>바다 미스트</button>
+            <button type="button" class="swatch tile" data-frame="butterLemon" style="--sw:linear-gradient(180deg,#fff7c9,#ffe178);"><i></i>버터 레몬</button>
+          </div>
+        </div>
+
+        <div class="frame-set" data-set="pattern" hidden>
+          <div class="swatches three" role="group" aria-label="패턴 프레임">
+            <button type="button" class="swatch tile" data-frame="retroChecker"><i><canvas data-thumb="retroChecker" width="120" height="120" aria-hidden="true"></canvas></i>레트로 체커보드</button>
+            <button type="button" class="swatch tile" data-frame="dotsPink"><i><canvas data-thumb="dotsPink" width="120" height="120" aria-hidden="true"></canvas></i>땡땡이 도트 핑크</button>
+            <button type="button" class="swatch tile" data-frame="nightStars"><i><canvas data-thumb="nightStars" width="120" height="120" aria-hidden="true"></canvas></i>밤하늘 별빛</button>
+            <button type="button" class="swatch tile" data-frame="winterHolly"><i><canvas data-thumb="winterHolly" width="120" height="120" aria-hidden="true"></canvas></i>겨울 눈꽃</button>
+            <button type="button" class="swatch tile" data-frame="campingForest"><i><canvas data-thumb="campingForest" width="120" height="120" aria-hidden="true"></canvas></i>캠핑 숲속</button>
+            <button type="button" class="swatch tile" data-frame="puppyPaws"><i><canvas data-thumb="puppyPaws" width="120" height="120" aria-hidden="true"></canvas></i>멍뭉이 발자국</button>
+          </div>
+        </div>
+
+        <div class="frame-set" data-set="custom" hidden>
+          <div class="custom-block">
+            <div class="custom-row">
+              <button type="button" class="swatch tile" id="customColorSwatch" data-frame="customColor" aria-label="직접 고른 색 프레임"><i id="customColorChip"></i>내가 고른 색</button>
+              <label class="color-field">프레임 색 고르기
+                <input type="color" id="customColorInput" value="#8c6cf0" aria-label="프레임 색 고르기">
+              </label>
+            </div>
+            <div class="opt-row">
+              <span class="opt-label">글씨 색</span>
+              <div class="opt-seg" id="inkSeg" role="group" aria-label="글씨 색">
+                <button type="button" data-ink="auto" class="on" aria-pressed="true">자동</button>
+                <button type="button" data-ink="light" aria-pressed="false">흰색</button>
+                <button type="button" data-ink="dark" aria-pressed="false">검정</button>
+              </div>
+            </div>
+            <div class="custom-row">
+              <button type="button" class="swatch tile" id="customImgSwatch" data-frame="customImage" aria-label="내 배경 사진 프레임"><i id="customImgChip" class="img-chip"><span>+</span></i>내 배경 사진</button>
+              <div class="img-actions">
+                <button type="button" class="btn" id="bgImageBtn">배경 이미지 고르기</button>
+                <button type="button" class="btn" id="bgImageClearBtn" hidden>배경 이미지 지우기</button>
+              </div>
+            </div>
+            <div class="opt-row">
+              <span class="opt-label">사진 위 덮개</span>
+              <div class="opt-seg" id="overlaySeg" role="group" aria-label="사진 위 덮개">
+                <button type="button" data-overlay="none" class="on" aria-pressed="true">없음</button>
+                <button type="button" data-overlay="dark" aria-pressed="false">어둡게</button>
+                <button type="button" data-overlay="light" aria-pressed="false">밝게</button>
+              </div>
+            </div>
+          </div>
+          <input type="file" id="bgImageInput" accept="image/*" hidden>
         </div>
       </div>
 
@@ -803,7 +983,7 @@ body {
     </section>
   </main>
 
-  <p class="footnote">사진은 이 브라우저 안에서만 처리돼요. 어디에도 업로드하지 않아요. 고른 레이아웃·프레임·필터·문구 설정만 이 기기에 기억돼요.</p>
+  <p class="footnote">사진은 이 브라우저 안에서만 처리돼요. 어디에도 업로드하지 않아요. 고른 레이아웃·프레임(내 배경 사진 포함)·필터·문구 설정만 이 기기에 기억돼요.</p>
 
   <input type="file" id="bulkInput" accept="image/*" multiple hidden>
   <input type="file" id="singleInput" accept="image/*" hidden>
@@ -824,6 +1004,10 @@ body {
     filter: 'family4cut_filter',
     caption: 'family4cut_caption',
     dateStamp: 'family4cut_dateStamp',
+    frameCustom: 'family4cut_frameCustom',
+    frameInk: 'family4cut_frameInk',
+    frameOverlay: 'family4cut_frameOverlay',
+    frameImage: 'family4cut_frameImage',
     shots: 'family4cut_shots'
   };
 
@@ -846,7 +1030,21 @@ body {
     cream:   { name: '크림 화이트', bg: '#f6eddc', bg2: '#eee1ca', ink: '#3a2b1f', muted: '#8b7762', accent: '#cf7a45', date: '#a63a18', matte: '#e8dac1' },
     cherry:  { name: '레트로 체리', bg: '#c0183c', bg2: '#a61334', ink: '#fff3e4', muted: '#ffd3da', accent: '#ffd166', date: '#ffe08a', matte: '#a01230' },
     khaki:   { name: '캠핑 카키', bg: '#474d36', bg2: '#3b412d', ink: '#f4eedb', muted: '#bcba9c', accent: '#e9a23b', date: '#ffc266', matte: '#363c2a' },
-    sky:     { name: '스카이 블루', bg: '#b9dcf2', bg2: '#a7d2ec', ink: '#183350', muted: '#3f607e', accent: '#ffffff', date: '#8f2a09', matte: '#a2cbe4' }
+    sky:     { name: '스카이 블루', bg: '#b9dcf2', bg2: '#a7d2ec', ink: '#183350', muted: '#3f607e', accent: '#ffffff', date: '#8f2a09', matte: '#a2cbe4' },
+
+    /* 그라데이션 */
+    sunsetPeach: { name: '노을 피치', kind: 'gradient', bg: '#ffe4cb', bg2: '#ff8276', stops: [[0, '#ffe8d2'], [0.5, '#ffb49c'], [1, '#ff8175']], ink: '#43170e', muted: '#73301f', accent: '#ffe08a', date: '#7a170b', matte: '#ffc6b0' },
+    auroraLilac: { name: '오로라 라일락', kind: 'gradient', bg: '#cfc0ff', bg2: '#9de8d6', stops: [[0, '#d6c6ff'], [0.5, '#bfc6ff'], [1, '#9de8d6']], ink: '#1d2251', muted: '#414884', accent: '#7c5cff', date: '#293795', matte: '#b7c2f3' },
+    seaMist:     { name: '바다 미스트', kind: 'gradient', bg: '#b7e4ff', bg2: '#14498a', stops: [[0, '#bfe8ff'], [0.34, '#77c0ec'], [0.72, '#2a67aa'], [1, '#113f78']], ink: '#f8fbff', muted: '#e3f0fc', accent: '#ffffff', date: '#ffe08a', matte: '#2c6cab' },
+    butterLemon: { name: '버터 레몬', kind: 'gradient', bg: '#fff7c9', bg2: '#ffe178', stops: [[0, '#fff9d4'], [1, '#ffe27c']], ink: '#3a3226', muted: '#77633a', accent: '#f2a51f', date: '#a84914', matte: '#ffeda4' },
+
+    /* 패턴 · 일러스트 */
+    retroChecker:  { name: '레트로 체커보드', kind: 'pattern', pattern: 'checker', bg: '#fbf3e3', bg2: '#f6ead2', stops: [[0, '#fcf5e7'], [1, '#f5e8cf']], checkColor: '#f1cdab', ink: '#2e211a', muted: '#755840', accent: '#d9905a', date: '#a8351b', matte: '#eedfc2' },
+    dotsPink:      { name: '땡땡이 도트 핑크', kind: 'pattern', pattern: 'dots', bg: '#ffdbe6', bg2: '#ffc0d3', stops: [[0, '#ffdfe9'], [1, '#ffbfd3']], ink: '#571433', muted: '#8a3b5d', accent: '#ffffff', date: '#a60f49', matte: '#ffb0c9' },
+    nightStars:    { name: '밤하늘 별빛', kind: 'pattern', pattern: 'stars', bg: '#0a1530', bg2: '#1d2f63', stops: [[0, '#09142e'], [0.55, '#132149'], [1, '#1e3067']], ink: '#f8f3df', muted: '#b9c7ec', accent: '#ffe9a8', date: '#ffe08a', matte: '#1d2c5a' },
+    winterHolly:   { name: '겨울 눈꽃', kind: 'pattern', pattern: 'winter', bg: '#114233', bg2: '#08261f', stops: [[0, '#124536'], [0.5, '#0d352a'], [1, '#08261f']], ink: '#fff8ea', muted: '#b9dfcb', accent: '#ffd166', date: '#ffd166', matte: '#185241' },
+    campingForest: { name: '캠핑 숲속', kind: 'pattern', pattern: 'camping', bg: '#f1e3c2', bg2: '#dec99d', stops: [[0, '#f3e6c8'], [1, '#ddc89c']], ink: '#3a3220', muted: '#6a5c3d', accent: '#b07a3a', date: '#9c3d1a', matte: '#d8c69d' },
+    puppyPaws:     { name: '멍뭉이 발자국', kind: 'pattern', pattern: 'paws', bg: '#fdf3e2', bg2: '#f7e5cb', stops: [[0, '#fef6e8'], [1, '#f6e3c8']], ink: '#49321f', muted: '#87674d', accent: '#e88f9d', date: '#b3485e', matte: '#f1dcc0' }
   };
   var LAYOUTS = {
     duo:   { name: '4×6 두 줄', W: 1200, H: 1800, kind: 'strips', strips: 2 },
@@ -855,19 +1053,494 @@ body {
   };
   var FILTERS = ['original', 'bw', 'vintage', 'glow'];
 
+  /* ============================================================
+     프레임 배경 확장: 그라데이션 · 패턴 · 커스텀 색/사진
+     ============================================================ */
+  function hexToRgb(hex) {
+    var h = String(hex || '').replace('#', '');
+    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    if (h.length !== 6 || /[^0-9a-fA-F]/.test(h)) return { r: 128, g: 128, b: 128 };
+    var n = parseInt(h, 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+  function rgbToHex(r, g, b) {
+    function h(v) { v = Math.round(Math.max(0, Math.min(255, v))); return (v < 16 ? '0' : '') + v.toString(16); }
+    return '#' + h(r) + h(g) + h(b);
+  }
+  function mixHex(a, b, t) {
+    var A = hexToRgb(a), B = hexToRgb(b);
+    return rgbToHex(A.r + (B.r - A.r) * t, A.g + (B.g - A.g) * t, A.b + (B.b - A.b) * t);
+  }
+  function linearChannel(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function luminance(rgb) { return 0.2126 * linearChannel(rgb.r) + 0.7152 * linearChannel(rgb.g) + 0.0722 * linearChannel(rgb.b); }
+  function seededRandom(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  /* 고른 색·배경 사진 위에 어울리는 글씨 색 (자동 대비, 또는 흰색/검정 강제) */
+  function paletteFor(baseHex, mode, avgRgb) {
+    var rgb = avgRgb || hexToRgb(baseHex);
+    var base = rgbToHex(rgb.r, rgb.g, rgb.b);
+    var light = mode === 'light' || (mode !== 'dark' && luminance(rgb) < 0.22);
+    if (light) {
+      return { ink: '#fff8ec', muted: mixHex(base, '#fff8ec', 0.78), date: '#ffd97a', accent: '#ffd166', matte: mixHex(base, '#ffffff', 0.10) };
+    }
+    return { ink: '#2a211c', muted: mixHex(base, '#2a211c', 0.66), date: '#a83a1c', accent: '#c2410c', matte: mixHex(base, '#2a211c', 0.09) };
+  }
+
+  var bgImage = null;                       // { img, dataUrl, uid, info: { avg, lum } }
+  var bgSeq = 0;
+  var bgCache = { key: '', canvas: null };
+
+  function resolveFrame(id) {
+    if (id === 'customColor') {
+      var base = state.frameCustom;
+      var pal = paletteFor(base, state.frameInk);
+      var top = mixHex(base, '#ffffff', 0.07);
+      var bot = mixHex(base, '#000000', 0.08);
+      return { id: 'customColor', name: '내가 고른 색', kind: 'solid', stops: [[0, top], [1, bot]], ink: pal.ink, muted: pal.muted, accent: pal.accent, date: pal.date, matte: pal.matte };
+    }
+    if (id === 'customImage') {
+      var eff = bgImage && bgImage.info ? { r: bgImage.info.avg.r, g: bgImage.info.avg.g, b: bgImage.info.avg.b } : { r: 36, g: 44, b: 62 };
+      if (state.frameOverlay === 'dark') eff = { r: eff.r * 0.5 + 4, g: eff.g * 0.5 + 3, b: eff.b * 0.5 + 9 };
+      if (state.frameOverlay === 'light') eff = { r: eff.r * 0.45 + 252 * 0.55, g: eff.g * 0.45 + 247 * 0.55, b: eff.b * 0.45 + 238 * 0.55 };
+      var pal2 = paletteFor(null, state.frameInk, eff);
+      return {
+        id: 'customImage', name: '내 배경 사진', kind: 'image',
+        ink: pal2.ink, muted: pal2.muted, accent: pal2.accent, date: pal2.date, matte: pal2.matte,
+        shadow: pal2.ink === '#fff8ec' ? 'rgba(0,0,0,0.62)' : 'rgba(255,252,244,0.6)'
+      };
+    }
+    return FRAMES[id] || FRAMES.classic;
+  }
+
+  function fillBaseFill(ctx, frame, W, H) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    if (frame.stops && frame.stops.length) {
+      for (var i = 0; i < frame.stops.length; i++) g.addColorStop(frame.stops[i][0], frame.stops[i][1]);
+    } else {
+      g.addColorStop(0, frame.bg);
+      g.addColorStop(1, frame.bg2 || frame.bg);
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function star4(ctx, cx, cy, r, inner) {
+    ctx.beginPath();
+    for (var i = 0; i < 8; i++) {
+      var ang = -Math.PI / 2 + i * Math.PI / 4;
+      var rad = (i % 2 === 0) ? r : r * (inner || 0.28);
+      var x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function crescentMoon(ctx, cx, cy, r, color, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.45);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, Math.PI * 0.25, Math.PI * 1.75, false);
+    ctx.arc(r * 0.4, 0, r * 0.8, Math.PI * 1.63, Math.PI * 0.37, true);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function snowflake(ctx, cx, cy, r, color, alpha, lw) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = lw;
+    ctx.lineCap = 'round';
+    for (var i = 0; i < 6; i++) {
+      ctx.save();
+      ctx.rotate(i * Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0); ctx.lineTo(0, -r);
+      ctx.moveTo(0, -r * 0.55); ctx.lineTo(-r * 0.22, -r * 0.78);
+      ctx.moveTo(0, -r * 0.55); ctx.lineTo(r * 0.22, -r * 0.78);
+      ctx.moveTo(0, -r * 0.82); ctx.lineTo(-r * 0.16, -r * 0.98);
+      ctx.moveTo(0, -r * 0.82); ctx.lineTo(r * 0.16, -r * 0.98);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(1.5, r * 0.13), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function pineTree(ctx, cx, baseY, h, color, alpha) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = Math.max(2, h * 0.05);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx, baseY - h);
+    ctx.lineTo(cx + h * 0.28, baseY - h * 0.56);
+    ctx.lineTo(cx + h * 0.13, baseY - h * 0.56);
+    ctx.lineTo(cx + h * 0.38, baseY - h * 0.22);
+    ctx.lineTo(cx + h * 0.17, baseY - h * 0.22);
+    ctx.lineTo(cx + h * 0.44, baseY);
+    ctx.lineTo(cx - h * 0.44, baseY);
+    ctx.lineTo(cx - h * 0.17, baseY - h * 0.22);
+    ctx.lineTo(cx - h * 0.38, baseY - h * 0.22);
+    ctx.lineTo(cx - h * 0.13, baseY - h * 0.56);
+    ctx.lineTo(cx - h * 0.28, baseY - h * 0.56);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, baseY);
+    ctx.lineTo(cx, baseY + h * 0.12);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function tentShape(ctx, cx, baseY, w, color, alpha) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = Math.max(2, w * 0.055);
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    var h = w * 0.72;
+    ctx.beginPath();
+    ctx.moveTo(cx - w / 2, baseY);
+    ctx.lineTo(cx, baseY - h);
+    ctx.lineTo(cx + w / 2, baseY);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - w * 0.14, baseY);
+    ctx.lineTo(cx, baseY - h * 0.5);
+    ctx.lineTo(cx + w * 0.14, baseY);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, baseY - h);
+    ctx.lineTo(cx, baseY - h - w * 0.17);
+    ctx.lineTo(cx + w * 0.17, baseY - h - w * 0.1);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function pawPrint(ctx, cx, cy, s, rot, color, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.ellipse(0, s * 0.16, s * 0.42, s * 0.35, 0, 0, Math.PI * 2);
+    ctx.fill();
+    var toes = [[-0.44, -0.22, 0.19, 0.23], [-0.15, -0.46, 0.19, 0.24], [0.15, -0.46, 0.19, 0.24], [0.44, -0.22, 0.19, 0.23]];
+    for (var i = 0; i < toes.length; i++) {
+      ctx.beginPath();
+      ctx.ellipse(toes[i][0] * s, toes[i][1] * s, toes[i][2] * s, toes[i][3] * s, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function heartShape(ctx, cx, cy, s, rot, color, alpha) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.42);
+    ctx.bezierCurveTo(-s * 0.78, -s * 0.05, -s * 0.44, -s * 0.62, 0, -s * 0.2);
+    ctx.bezierCurveTo(s * 0.44, -s * 0.62, s * 0.78, -s * 0.05, 0, s * 0.42);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* 패턴 무늬만 그림 (바탕은 fillBaseFill이 이미 칠한 상태). W,H는 캔버스 크기 */
+  function drawPatternMotifs(ctx, frame, W, H, G) {
+    var p = frame.pattern;
+    var rnd, i, x, y;
+    ctx.save();
+    if (p === 'checker') {
+      /* 크림 바탕 + 파스텔 체크, 가장자리에 크림×초콜릿 체커 테두리 */
+      var cell = 74;
+      ctx.fillStyle = frame.checkColor || '#f1cdab';
+      for (var r = 0, yy = 0; yy < H; yy += cell, r++) {
+        for (var c = 0, xx = 0; xx < W; xx += cell, c++) {
+          if ((r + c) % 2 === 1) ctx.fillRect(xx, yy, cell, cell);
+        }
+      }
+      var b = 30, dark = '#262120', light = '#fbf3e3';
+      for (var k = 0; k * b < W; k++) {
+        ctx.fillStyle = (k % 2) ? light : dark;
+        ctx.fillRect(k * b, 0, b, b);
+        ctx.fillStyle = (k % 2) ? dark : light;
+        ctx.fillRect(k * b, H - b, b, b);
+      }
+      for (var ky = 1; (ky + 1) * b < H; ky++) {
+        ctx.fillStyle = (ky % 2) ? dark : light;
+        ctx.fillRect(0, ky * b, b, b);
+        ctx.fillStyle = (ky % 2) ? light : dark;
+        ctx.fillRect(W - b, ky * b, b, b);
+      }
+    } else if (p === 'dots') {
+      /* 핑크 바탕에 크림 땡땡이 도트 */
+      var gap = 84, col = 92;
+      var rows = Math.ceil(H / gap) + 1;
+      ctx.fillStyle = 'rgba(255,247,236,0.94)';
+      for (var dr = 0; dr <= rows; dr++) {
+        y = dr * gap + 18;
+        var off = (dr % 2) ? col / 2 : 0;
+        for (x = off - col; x < W + col; x += col) {
+          ctx.beginPath();
+          ctx.arc(x, y, 14, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    } else if (p === 'stars') {
+      /* 밤하늘: 작은 별·반짝임·초승달 */
+      rnd = seededRandom(731);
+      var glow = ctx.createRadialGradient(W * 0.3, H * 0.06, 0, W * 0.3, H * 0.06, Math.max(W, 520) * 0.55);
+      glow.addColorStop(0, 'rgba(130,160,255,0.22)');
+      glow.addColorStop(1, 'rgba(130,160,255,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+      var starCount = Math.round(W * H / 9000);
+      for (i = 0; i < starCount; i++) {
+        x = rnd() * W; y = rnd() * H;
+        var sc = rnd();
+        ctx.globalAlpha = 0.3 + rnd() * 0.65;
+        ctx.fillStyle = sc < 0.3 ? '#bcd2ff' : (sc < 0.55 ? '#ffe9b8' : '#ffffff');
+        ctx.beginPath();
+        ctx.arc(x, y, 1.1 + rnd() * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      for (i = 0; i < 16; i++) {
+        x = rnd() * W; y = rnd() * H;
+        var sr = 8 + rnd() * 14;
+        ctx.save();
+        ctx.fillStyle = rnd() < 0.45 ? '#ffe9a8' : '#ffffff';
+        ctx.globalAlpha = 0.55 + rnd() * 0.4;
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = sr;
+        star4(ctx, x, y, sr, 0.24);
+        ctx.fill();
+        ctx.restore();
+      }
+      var moons = [];
+      if (G && G.anchors && G.anchors.length) {
+        for (i = 0; i < G.anchors.length; i++) {
+          var ax = G.anchors[i].x;
+          moons.push({ x: (G.anchors.length === 1 && W > 600) ? W - 96 : ax + 216, y: 54 });
+        }
+      } else {
+        moons.push({ x: 518, y: 54 });
+      }
+      for (i = 0; i < moons.length; i++) crescentMoon(ctx, moons[i].x, moons[i].y, 28, '#ffe9a8', 0.95);
+    } else if (p === 'winter') {
+      /* 딥그린 바탕에 하얀 눈꽃과 눈송이, 포인트 홀리 열매 */
+      rnd = seededRandom(1225);
+      var flakeCount = Math.round(W * H / 38000);
+      for (i = 0; i < flakeCount; i++) {
+        x = rnd() * W; y = rnd() * H;
+        var fr = 20 + rnd() * 40;
+        snowflake(ctx, x, y, fr, '#ffffff', 0.14 + rnd() * 0.4, Math.max(2.2, fr * 0.075));
+      }
+      for (i = 0; i < flakeCount * 2; i++) {
+        x = rnd() * W; y = rnd() * H;
+        ctx.globalAlpha = 0.18 + rnd() * 0.5;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(x, y, 1.3 + rnd() * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      var berries = [[44, H - 46], [W - 44, H - 46], [W - 46, 44]];
+      for (i = 0; i < berries.length; i++) {
+        ctx.fillStyle = '#d8455a';
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        ctx.arc(berries[i][0] - 8, berries[i][1] + 3, 8, 0, Math.PI * 2);
+        ctx.arc(berries[i][0] + 8, berries[i][1] + 3, 8, 0, Math.PI * 2);
+        ctx.arc(berries[i][0], berries[i][1] - 8, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.beginPath();
+        ctx.arc(berries[i][0] - 10, berries[i][1], 2.2, 0, Math.PI * 2);
+        ctx.arc(berries[i][0] + 6, berries[i][1], 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    } else if (p === 'camping') {
+      /* 샌드/카키 바탕에 작은 소나무·텐트·별 라인 패턴 */
+      rnd = seededRandom(88);
+      var step = 152;
+      var cols = Math.ceil(W / step) + 1;
+      var rows2 = Math.ceil(H / step) + 1;
+      for (var cr = 0; cr < rows2; cr++) {
+        for (var cc = 0; cc < cols; cc++) {
+          x = cc * step + (cr % 2 ? step / 2 : 0) + (rnd() - 0.5) * 64;
+          y = cr * step + step * 0.52 + (rnd() - 0.5) * 40;
+          var kind = rnd();
+          var val = rnd();
+          if (x < -30 || x > W + 30) continue;
+          if (kind < 0.42) {
+            pineTree(ctx, x, y + 24, 54 + val * 24, '#5b6544', 0.34 + rnd() * 0.22);
+          } else if (kind < 0.72) {
+            tentShape(ctx, x, y + 22, 54 + val * 16, '#a56d2e', 0.38 + rnd() * 0.2);
+          } else {
+            ctx.save();
+            ctx.fillStyle = '#b3863f';
+            ctx.globalAlpha = 0.42 + rnd() * 0.28;
+            star4(ctx, x, y, 6 + val * 8, 0.28);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+    } else if (p === 'paws') {
+      /* 크림 베이지 바탕에 강아지 발자국·작은 하트 */
+      rnd = seededRandom(520);
+      var pstep = 134;
+      var prow = 0;
+      for (y = -20; y < H + pstep; y += pstep, prow++) {
+        for (x = (prow % 2 ? pstep / 2 : 0) - pstep; x < W + pstep; x += pstep) {
+          var px = x + (rnd() - 0.5) * 48;
+          var py = y + (rnd() - 0.5) * 44;
+          var pick = rnd();
+          var sz = rnd();
+          var rot = rnd() - 0.5;
+          var al = rnd();
+          if (pick < 0.64) {
+            pawPrint(ctx, px, py, 22 + sz * 16, rot * 1.1, '#d29a6a', 0.3 + al * 0.28);
+          } else {
+            heartShape(ctx, px, py, 12 + sz * 10, rot * 0.8, '#e98e9b', 0.4 + al * 0.25);
+          }
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawCover(ctx, img, W, H) {
+    var iw = img.naturalWidth || img.width || W;
+    var ih = img.naturalHeight || img.height || H;
+    var s = Math.max(W / iw, H / ih);
+    var dw = iw * s, dh = ih * s;
+    ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  }
+
+  function analyzeImage(img) {
+    var c = document.createElement('canvas');
+    c.width = 16; c.height = 16;
+    var x = c.getContext('2d');
+    x.drawImage(img, 0, 0, 16, 16);
+    var data;
+    try { data = x.getImageData(0, 0, 16, 16).data; } catch (err) { return { avg: { r: 120, g: 120, b: 120 }, lum: 0.2 }; }
+    var r = 0, g = 0, b = 0, n = 0;
+    for (var i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 16) continue;
+      r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
+    }
+    if (!n) return { avg: { r: 120, g: 120, b: 120 }, lum: 0.2 };
+    var avg = { r: r / n, g: g / n, b: b / n };
+    return { avg: avg, lum: luminance(avg) };
+  }
+
+  /* 배경 이미지 파일 → 알뜰하게 줄여 기기에 저장할 수 있는 data URL로 */
+  function processBgFile(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        if (!w || !h) { reject(new Error('empty')); return; }
+        var k = Math.min(1, 1200 / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        c.getContext('2d').drawImage(img, 0, 0, cw, ch);
+        var dataUrl = '';
+        try { dataUrl = c.toDataURL('image/jpeg', 0.82); } catch (err) { dataUrl = ''; }
+        if (!dataUrl) { reject(new Error('encode')); return; }
+        var out = new Image();
+        out.onload = function () {
+          bgImage = { img: out, dataUrl: dataUrl, uid: ++bgSeq, info: analyzeImage(out) };
+          resolve(bgImage);
+        };
+        out.onerror = function () { reject(new Error('image')); };
+        out.src = dataUrl;
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('image'));
+      };
+      img.src = url;
+    });
+  }
+
+  function frameBackground(G, frame) {
+    var key = [state.layout, G.W, G.H, state.frame, state.frameCustom, state.frameInk, state.frameOverlay,
+      frame.kind === 'image' && bgImage ? bgImage.uid : ''].join('|');
+    if (bgCache.key === key && bgCache.canvas) return bgCache.canvas;
+    var c = bgCache.canvas || document.createElement('canvas');
+    if (c.width !== G.W || c.height !== G.H) { c.width = G.W; c.height = G.H; }
+    var x = c.getContext('2d');
+    x.clearRect(0, 0, G.W, G.H);
+    if (frame.kind === 'image') {
+      if (bgImage) drawCover(x, bgImage.img, G.W, G.H);
+      else { x.fillStyle = '#1c2230'; x.fillRect(0, 0, G.W, G.H); }
+      if (state.frameOverlay === 'dark') { x.fillStyle = 'rgba(8,6,18,0.5)'; x.fillRect(0, 0, G.W, G.H); }
+      else if (state.frameOverlay === 'light') { x.fillStyle = 'rgba(255,249,238,0.55)'; x.fillRect(0, 0, G.W, G.H); }
+    } else {
+      fillBaseFill(x, frame, G.W, G.H);
+      if (frame.kind === 'pattern') drawPatternMotifs(x, frame, G.W, G.H, G);
+    }
+    bgCache.key = key;
+    bgCache.canvas = c;
+    return c;
+  }
+
   var storedLayout = readStored(KEYS.layout, 'duo');
   var storedFrame = readStored(KEYS.frame, 'classic');
   var storedFilter = readStored(KEYS.filter, 'original');
   var storedCaption = readStored(KEYS.caption, null);
   var storedDate = readStored(KEYS.dateStamp, null);
+  var storedCustomColor = readStored(KEYS.frameCustom, '#8c6cf0');
+  var storedInk = readStored(KEYS.frameInk, 'auto');
+  var storedOverlay = readStored(KEYS.frameOverlay, 'none');
+  var storedBg = readStored(KEYS.frameImage, null);
+
+  if (!FRAMES[storedFrame] && storedFrame !== 'customColor' && storedFrame !== 'customImage') storedFrame = 'classic';
+  if (storedFrame === 'customImage' && !storedBg) storedFrame = 'classic';
   var storedShots = readStored(KEYS.shots, '4');
 
   var state = {
     layout: LAYOUTS[storedLayout] ? storedLayout : 'duo',
-    frame: FRAMES[storedFrame] ? storedFrame : 'classic',
+    frame: storedFrame,
     filter: FILTERS.indexOf(storedFilter) >= 0 ? storedFilter : 'original',
     caption: storedCaption === null ? '오늘의 네컷' : storedCaption,
-    dateStamp: storedDate === null ? true : storedDate !== 'off'
+    dateStamp: storedDate === null ? true : storedDate !== 'off',
+    frameCustom: /^#[0-9a-fA-F]{6}$/.test(storedCustomColor) ? storedCustomColor : '#8c6cf0',
+    frameInk: ['auto', 'light', 'dark'].indexOf(storedInk) >= 0 ? storedInk : 'auto',
+    frameOverlay: ['none', 'dark', 'light'].indexOf(storedOverlay) >= 0 ? storedOverlay : 'none'
   };
 
   /* ============================================================
@@ -1176,12 +1849,15 @@ body {
       var res = layoutCaption(ctx, cap, a.captionMaxW, 2, a.captionSize);
       ctx.font = '900 ' + res.size + 'px ' + FONT_DISPLAY;
       ctx.fillStyle = frame.ink;
+      if (frame.shadow) { ctx.shadowColor = frame.shadow; ctx.shadowBlur = Math.max(6, res.size * 0.2); }
       var n = res.lines.length;
       var ratio = res.size / a.captionSize;
       var shift = n === 2 ? -(a.captionGap * ratio) * 0.5 : 0;
       for (var i = 0; i < n; i++) {
         ctx.fillText(res.lines[i], a.x, a.captionY + shift + i * a.captionGap * ratio);
       }
+      ctx.shadowBlur = 0;
+      ctx.shadowColor = 'transparent';
     }
 
     if (state.dateStamp) {
@@ -1196,6 +1872,7 @@ body {
     drawCameraGlyph(ctx, a.x, a.glyphY, a.glyphR, frame.muted);
     ctx.font = '700 ' + a.brandSize + 'px ' + FONT_UI;
     ctx.fillStyle = frame.muted;
+    if (frame.shadow) { ctx.shadowColor = frame.shadow; ctx.shadowBlur = Math.max(4, a.brandSize * 0.35); }
     ctx.fillText('우리 가족 인생네컷', a.x, a.brandY);
     ctx.restore();
   }
@@ -1203,13 +1880,9 @@ body {
   function renderTo(ctx, opts) {
     var ui = !!(opts && opts.ui);
     var G = geom(state.layout);
-    var frame = FRAMES[state.frame];
+    var frame = resolveFrame(state.frame);
 
-    var bg = ctx.createLinearGradient(0, 0, 0, G.H);
-    bg.addColorStop(0, frame.bg);
-    bg.addColorStop(1, frame.bg2);
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, G.W, G.H);
+    ctx.drawImage(frameBackground(G, frame), 0, 0);
 
     for (var c = 0; c < G.cells.length; c++) {
       var cell = G.cells[c];
@@ -1561,6 +2234,7 @@ body {
     });
     if (captionInput.value !== state.caption) captionInput.value = state.caption;
     dateToggle.checked = !!state.dateStamp;
+    updateCustomUI();
   }
 
   layoutBtns.forEach(function (b) {
@@ -1577,7 +2251,9 @@ body {
   frameBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       var v = b.getAttribute('data-frame');
-      if (!FRAMES[v] || state.frame === v) return;
+      if (!FRAMES[v] && v !== 'customColor' && v !== 'customImage') return;
+      if (v === 'customImage' && !bgImage) { bgImageInput.value = ''; bgImageInput.click(); return; }
+      if (state.frame === v) return;
       state.frame = v;
       writeStored(KEYS.frame, v);
       syncControls();
@@ -1605,6 +2281,161 @@ body {
   dateToggle.addEventListener('change', function () {
     state.dateStamp = !!dateToggle.checked;
     writeStored(KEYS.dateStamp, state.dateStamp ? 'on' : 'off');
+    renderPreview();
+  });
+
+  /* ============================================================
+     프레임 배경: 카테고리 · 패턴 썸네일 · 내맘대로(색·배경 사진)
+     ============================================================ */
+  var frameCatBtns = Array.prototype.slice.call(document.querySelectorAll('[data-cat]'));
+  var frameSets = Array.prototype.slice.call(document.querySelectorAll('.frame-set'));
+  var activeFrameCat = 'basic';
+
+  function frameCategory(id) {
+    if (id === 'customColor' || id === 'customImage') return 'custom';
+    var f = FRAMES[id];
+    if (!f) return 'basic';
+    if (f.kind === 'gradient') return 'gradient';
+    if (f.kind === 'pattern') return 'pattern';
+    return 'basic';
+  }
+
+  function showFrameCat(cat) {
+    activeFrameCat = cat;
+    frameSets.forEach(function (el) {
+      var on = el.getAttribute('data-set') === cat;
+      if (on) el.removeAttribute('hidden'); else el.setAttribute('hidden', '');
+    });
+    frameCatBtns.forEach(function (b) {
+      var on = b.getAttribute('data-cat') === cat;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  frameCatBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      showFrameCat(b.getAttribute('data-cat'));
+    });
+  });
+
+  /* 패턴 스와치 안의 작은 캔버스에 실제 무늬를 그려 넣음 */
+  function paintPatternThumbs() {
+    var thumbs = document.querySelectorAll('canvas[data-thumb]');
+    Array.prototype.forEach.call(thumbs, function (cv) {
+      var f = FRAMES[cv.getAttribute('data-thumb')];
+      if (!f) return;
+      var x = cv.getContext('2d');
+      var size = cv.width || 120;
+      x.save();
+      x.scale(size / 600, size / 600);
+      fillBaseFill(x, f, 600, 600);
+      drawPatternMotifs(x, f, 600, 600, null);
+      x.restore();
+    });
+  }
+
+  var customColorInput = document.getElementById('customColorInput');
+  var customColorChip = document.getElementById('customColorChip');
+  var customImgChip = document.getElementById('customImgChip');
+  var bgImageBtn = document.getElementById('bgImageBtn');
+  var bgImageClearBtn = document.getElementById('bgImageClearBtn');
+  var bgImageInput = document.getElementById('bgImageInput');
+  var inkBtns = Array.prototype.slice.call(document.querySelectorAll('[data-ink]'));
+  var overlayBtns = Array.prototype.slice.call(document.querySelectorAll('[data-overlay]'));
+
+  function updateCustomUI() {
+    if (!customColorInput) return;
+    customColorInput.value = state.frameCustom;
+    customColorChip.style.background = 'linear-gradient(180deg, ' + mixHex(state.frameCustom, '#ffffff', 0.07) + ', ' + mixHex(state.frameCustom, '#000000', 0.08) + ')';
+    if (bgImage) {
+      customImgChip.style.backgroundImage = 'url("' + bgImage.dataUrl + '")';
+      customImgChip.classList.add('has');
+    } else {
+      customImgChip.style.backgroundImage = '';
+      customImgChip.classList.remove('has');
+    }
+    if (bgImageClearBtn) {
+      if (bgImage) bgImageClearBtn.removeAttribute('hidden'); else bgImageClearBtn.setAttribute('hidden', '');
+    }
+    inkBtns.forEach(function (b) {
+      var on = b.getAttribute('data-ink') === state.frameInk;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    overlayBtns.forEach(function (b) {
+      var on = b.getAttribute('data-overlay') === state.frameOverlay;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.disabled = state.frame !== 'customImage';
+    });
+  }
+
+  customColorInput.addEventListener('input', function () {
+    var v = customColorInput.value;
+    if (!/^#[0-9a-fA-F]{6}$/.test(v)) return;
+    state.frameCustom = v;
+    writeStored(KEYS.frameCustom, v);
+    if (state.frame !== 'customColor') {
+      state.frame = 'customColor';
+      writeStored(KEYS.frame, state.frame);
+    }
+    syncControls();
+    renderPreview();
+  });
+
+  inkBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-ink');
+      if (['auto', 'light', 'dark'].indexOf(v) < 0 || state.frameInk === v) return;
+      state.frameInk = v;
+      writeStored(KEYS.frameInk, v);
+      syncControls();
+      renderPreview();
+    });
+  });
+
+  overlayBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-overlay');
+      if (['none', 'dark', 'light'].indexOf(v) < 0 || state.frameOverlay === v) return;
+      state.frameOverlay = v;
+      writeStored(KEYS.frameOverlay, v);
+      syncControls();
+      renderPreview();
+    });
+  });
+
+  bgImageBtn.addEventListener('click', function () {
+    bgImageInput.value = '';
+    bgImageInput.click();
+  });
+
+  bgImageInput.addEventListener('change', function () {
+    var file = bgImageInput.files && bgImageInput.files[0];
+    bgImageInput.value = '';
+    if (!file) return;
+    processBgFile(file).then(function (bi) {
+      state.frame = 'customImage';
+      writeStored(KEYS.frame, state.frame);
+      writeStored(KEYS.frameImage, bi.dataUrl);
+      showFrameCat('custom');
+      syncControls();
+      renderPreview();
+      setStatus('배경 사진을 깔았어요. 글씨 색과 덮개로 사진 위 글자가 잘 보이게 맞춰 보세요.');
+    }).catch(function () {
+      setStatus('배경 이미지를 열지 못했어요. 다른 사진을 골라 주세요.');
+    });
+  });
+
+  bgImageClearBtn.addEventListener('click', function () {
+    bgImage = null;
+    try { localStorage.removeItem(KEYS.frameImage); } catch (err) {}
+    if (state.frame === 'customImage') {
+      state.frame = 'customColor';
+      writeStored(KEYS.frame, state.frame);
+    }
+    syncControls();
     renderPreview();
   });
 
@@ -2045,11 +2876,34 @@ body {
      시작
      ============================================================ */
   document.getElementById('todayLabel').textContent = dateStampText();
+  paintPatternThumbs();
+  showFrameCat(frameCategory(state.frame));
   syncControls();
   updateCamButtons();
   updateMirrorUI();
   renderPreview();
   startCamera();
+
+  // 기기에 저장해 둔 '내 배경 사진'이 있으면 불러옴
+  if (storedBg) {
+    var restoredBg = new Image();
+    restoredBg.onload = function () {
+      bgImage = { img: restoredBg, dataUrl: storedBg, uid: ++bgSeq, info: analyzeImage(restoredBg) };
+      syncControls();
+      renderPreview();
+    };
+    restoredBg.onerror = function () {
+      try { localStorage.removeItem(KEYS.frameImage); } catch (err) {}
+      if (state.frame === 'customImage') {
+        state.frame = 'classic';
+        writeStored(KEYS.frame, 'classic');
+        showFrameCat('basic');
+        syncControls();
+        renderPreview();
+      }
+    };
+    restoredBg.src = storedBg;
+  }
 
   // 탭이 백그라운드로 갔다 오면 카메라가 꺼질 수 있어 한 번이라도 연결됐던 경우만 다시 연결
   document.addEventListener('visibilitychange', function () {
